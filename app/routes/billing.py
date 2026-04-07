@@ -77,16 +77,28 @@ def list_plans():
     """Listar planos disponíveis (público)."""
     plans = [
         {
+            "id": "free",
+            "name": "Free",
+            "price_brl": 0,
+            "max_users": 1,
+            "monthly_generations": 5,
+            "features": [
+                "1 user",
+                "5 generations/month",
+                "4 modules",
+            ],
+        },
+        {
             "id": "starter",
             "name": "Starter",
             "price_brl": 97,
             "max_users": 3,
-            "monthly_generations": 500,
+            "monthly_generations": 150,
             "features": [
-                "3 usuários",
-                "500 gerações/mês",
-                "4 módulos completos",
-                "Suporte por e-mail",
+                "3 users",
+                "150 generations/month",
+                "4 complete modules",
+                "Email support",
             ],
         },
         {
@@ -94,29 +106,29 @@ def list_plans():
             "name": "Business",
             "price_brl": 297,
             "max_users": 15,
-            "monthly_generations": -1,  # ilimitado
+            "monthly_generations": 500,
             "features": [
-                "15 usuários",
-                "Gerações ilimitadas",
-                "4 módulos + API access",
-                "Suporte prioritário",
-                "Histórico completo",
+                "15 users",
+                "500 generations/month",
+                "4 modules + API access",
+                "Priority support",
+                "Full history",
             ],
             "recommended": True,
         },
         {
-            "id": "enterprise",
-            "name": "Enterprise",
-            "price_brl": None,  # sob consulta
-            "max_users": -1,    # ilimitado
+            "id": "unlimited",
+            "name": "Unlimited",
+            "price_brl": 897,
+            "max_users": -1,
             "monthly_generations": -1,
             "features": [
-                "Usuários ilimitados",
-                "Gerações ilimitadas",
-                "IA personalizada com dados da empresa",
-                "SLA dedicado",
-                "Integração customizada",
-                "Treinamento da equipe",
+                "Unlimited users",
+                "Unlimited generations",
+                "Custom AI with company data",
+                "Dedicated SLA",
+                "Custom integration",
+                "Team training",
             ],
         },
     ]
@@ -137,20 +149,20 @@ def upgrade_plan():
     
     new_plan = data.get("plan", "").strip().lower()
     
-    if new_plan not in ("starter", "business", "enterprise"):
-        return jsonify({"error": "Plano inválido"}), 400
+    if new_plan not in ("free", "starter", "business", "unlimited"):
+        return jsonify({"error": "Invalid plan"}), 400
     
     # Verificar se é owner do time
     if user.team:
         if user.role != "owner":
-            return jsonify({"error": "Apenas o owner pode alterar o plano"}), 403
+            return jsonify({"error": "Only the owner can change the plan"}), 403
         
         team = user.team
         team.plan = new_plan
         
         # Atualizar limites de membros
-        member_limits = {"starter": 3, "business": 15, "enterprise": 999}
-        team.max_members = member_limits.get(new_plan, 3)
+        member_limits = {"free": 1, "starter": 3, "business": 15, "unlimited": 999}
+        team.max_members = member_limits.get(new_plan, 1)
         
         # Atualizar plano de todos os membros
         for member in team.members.all():

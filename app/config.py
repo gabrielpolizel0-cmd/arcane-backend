@@ -26,16 +26,18 @@ class Config:
     
     # Limites por plano (gerações/mês)
     PLAN_LIMITS = {
-        "starter": int(os.getenv("PLAN_STARTER_LIMIT", 500)),
-        "business": int(os.getenv("PLAN_BUSINESS_LIMIT", 999999)),
-        "enterprise": int(os.getenv("PLAN_ENTERPRISE_LIMIT", 999999)),
+        "free": int(os.getenv("PLAN_FREE_LIMIT", 5)),
+        "starter": int(os.getenv("PLAN_STARTER_LIMIT", 150)),
+        "business": int(os.getenv("PLAN_BUSINESS_LIMIT", 500)),
+        "unlimited": int(os.getenv("PLAN_UNLIMITED_LIMIT", 999999)),
     }
     
     # Preços (centavos BRL) - usado para referência
     PLAN_PRICES = {
-        "starter": 9700,      # R$ 97
-        "business": 29700,    # R$ 297
-        "enterprise": 0,      # sob consulta
+        "free": 0,
+        "starter": 9700,       # R$ 97
+        "business": 29700,     # R$ 297
+        "unlimited": 89700,    # R$ 897
     }
 
 

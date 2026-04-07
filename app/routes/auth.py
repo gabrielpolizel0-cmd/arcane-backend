@@ -46,7 +46,7 @@ def register():
             slug = f"{base_slug}-{counter}"
             counter += 1
         
-        team = Team(name=team_name, slug=slug, plan="starter")
+        team = Team(name=team_name, slug=slug, plan="free")
         db.session.add(team)
         db.session.flush()  # Gerar ID
     
@@ -54,7 +54,7 @@ def register():
     user = User(
         name=name,
         email=email,
-        plan="starter",
+        plan="free",
         team_id=team.id if team else None,
         role="owner" if team else "member",
     )
@@ -63,8 +63,8 @@ def register():
     db.session.commit()
     
     # Gerar tokens
-    access_token = create_access_token(identity=str(user.id))
-    refresh_token = create_refresh_token(identity=str(user.id))
+    access_token = create_access_token(identity=user.id)
+    refresh_token = create_refresh_token(identity=user.id)
     
     return jsonify({
         "message": "Conta criada com sucesso!",
@@ -93,8 +93,8 @@ def login():
     if not user.is_active:
         return jsonify({"error": "Conta desativada"}), 403
     
-    access_token = create_access_token(identity=str(user.id))
-    refresh_token = create_refresh_token(identity=str(user.id))
+    access_token = create_access_token(identity=user.id)
+    refresh_token = create_refresh_token(identity=user.id)
     
     return jsonify({
         "user": user.to_dict(),
@@ -109,7 +109,7 @@ def login():
 def refresh():
     """Renovar access token."""
     user_id = get_jwt_identity()
-    access_token = create_access_token(identity=str(user.id))
+    access_token = create_access_token(identity=user_id)
     return jsonify({"access_token": access_token})
 
 
