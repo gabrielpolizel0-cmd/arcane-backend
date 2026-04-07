@@ -63,8 +63,8 @@ def register():
     db.session.commit()
     
     # Gerar tokens
-    access_token = create_access_token(identity=user.id)
-    refresh_token = create_refresh_token(identity=user.id)
+    access_token = create_access_token(identity=str(user.id))
+    refresh_token = create_refresh_token(identity=str(user.id))
     
     return jsonify({
         "message": "Conta criada com sucesso!",
@@ -93,8 +93,8 @@ def login():
     if not user.is_active:
         return jsonify({"error": "Conta desativada"}), 403
     
-    access_token = create_access_token(identity=user.id)
-    refresh_token = create_refresh_token(identity=user.id)
+    access_token = create_access_token(identity=str(user.id))
+    refresh_token = create_refresh_token(identity=str(user.id))
     
     return jsonify({
         "user": user.to_dict(),
@@ -109,7 +109,7 @@ def login():
 def refresh():
     """Renovar access token."""
     user_id = get_jwt_identity()
-    access_token = create_access_token(identity=user_id)
+    access_token = create_access_token(identity=str(user.id))
     return jsonify({"access_token": access_token})
 
 
